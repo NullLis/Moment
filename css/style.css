@@ -32,15 +32,16 @@ a { color: var(--accent-dark); }
     background: rgba(255,255,255,0.75);
     backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 1px 8px rgba(0,0,0,0.06);
-    display: flex; align-items: center; justify-content: space-between;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
     padding: 0 2rem; z-index: 1000;
     border-bottom: 1px solid rgba(255,255,255,0.7);
 }
 .nav-logo {
+    justify-self: start;
     font-size: 1.4rem; font-weight: 700; color: var(--accent-dark);
     text-decoration: none; letter-spacing: -0.5px; white-space: nowrap;
 }
-.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; justify-self: end; }
 .nav-links a, .dropdown-toggle {
     text-decoration: none; color: var(--text); font-weight: 500;
     font-size: 0.95rem; padding: 0.4rem 0;
@@ -75,7 +76,8 @@ a { color: var(--accent-dark); }
 }
 .dropdown-menu li a:hover { background: rgba(0,0,0,0.04); color: var(--accent-dark); }
 .nav-toggle {
-    display: none; background: none; border: none; font-size: 1.8rem;
+    display: none; grid-column: 2; grid-row: 1; justify-self: end;
+    background: none; border: none; font-size: 1.8rem;
     cursor: pointer; color: var(--text);
 }
 .container {
@@ -162,7 +164,7 @@ code {
     color: var(--text-muted); margin-top: 0; padding: 2rem 1rem;
     border-top: 1px solid rgba(0,0,0,0.08); font-size: .9rem;
 }
-.footer-links { text-align: center; margin-bottom: .5rem; }
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; text-align: center; margin-bottom: .5rem; }
 .footer-links a {
     color: var(--text-muted); text-decoration: none;
     margin: 0 1rem; font-weight: 500;
@@ -181,8 +183,11 @@ code {
         box-shadow: 0 8px 20px rgba(0,0,0,0.08);
         gap: 1rem; align-items: flex-start;
     }
-    .nav-links.active { display: flex; }
-    .nav-toggle { display: block; }
+    .nav-ready .nav-links.active { display: flex; }
+    .nav-ready .nav-toggle { display: block; }
+    .navbar:not(.nav-ready) { position: relative; height: auto; min-height: var(--nav-height); row-gap: .5rem; padding-block: .5rem; }
+    .navbar:not(.nav-ready) .nav-links { display: flex; position: static; flex-flow: row wrap; grid-column: 1 / -1; justify-content: flex-end; padding: 0; background: transparent; box-shadow: none; }
+    .navbar:not(.nav-ready) + .container { padding-top: 2rem; }
     .dropdown-menu {
         position: static; box-shadow: none; background: transparent;
         opacity: 1; visibility: visible; transform: none; padding-left: 1rem;
