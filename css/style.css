@@ -1,8 +1,8 @@
-/* Moment：沿用 DreamBack 原版的布局、配色和卡片样式 */
+/* Moment：沿用 DreamBack 布局与卡片样式，使用固定薄荷绿主题 */
 :root {
     --nav-height: 64px;
-    --accent: #e67e22;
-    --accent-dark: #d35400;
+    --accent: #297651;
+    --accent-dark: #195e40;
     --text: #1e272e;
     --text-muted: #3d4f5f;
     --card-bg: rgba(255, 255, 255, 0.85);
@@ -16,7 +16,7 @@
 html, body { min-height: 100%; }
 body {
     font-family: 'Inter','Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
-    background: linear-gradient(160deg,#fdf3e4 0%,#fce8d0 30%,#fad4a5 70%,#f7c994 100%);
+    background: linear-gradient(160deg,#eff9f3 0%,#e0f3e8 30%,#c7e8d5 70%,#abd9c1 100%);
     background-attachment: fixed;
     color: var(--text);
     line-height: 1.7;
@@ -89,11 +89,11 @@ header .badge {
     display: inline-block; background: linear-gradient(135deg,var(--accent-dark),var(--accent));
     color: #fff; padding: 0.3rem 1.2rem; border-radius: 30px;
     font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;
-    box-shadow: 0 4px 10px rgba(211,84,0,0.25);
+    box-shadow: 0 4px 10px rgba(25,94,64,0.25);
 }
 header h1 {
     font-size: 2.6rem; font-weight: 800;
-    background: linear-gradient(135deg,#b85c1a,var(--accent-dark));
+    background: linear-gradient(135deg,#28664a,var(--accent-dark));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     background-clip: text; letter-spacing: -0.8px; margin-bottom: 0.5rem;
 }
@@ -122,7 +122,7 @@ h2 {
     word-break: break-word; display: block; margin-bottom: 0.3rem;
     transition: color 0.2s;
 }
-.card a:not(.btn):hover { color: #a04000; text-decoration: underline; }
+.card a:not(.btn):hover { color: #154c35; text-decoration: underline; }
 .card p { color: var(--text-muted); font-size: 0.95rem; }
 .feature-card,.download-card { text-align: center; padding: 2rem 1.5rem; }
 .feature-card h3,.download-card h3 {
@@ -141,13 +141,13 @@ h2 {
     background: transparent; box-shadow: none;
 }
 .btn-primary:hover,.btn-outline:hover {
-    background: rgba(211,84,0,0.08); border-color: #b85c1a;
-    color: #b85c1a; transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(211,84,0,0.15);
+    background: rgba(25,94,64,0.08); border-color: #28664a;
+    color: #28664a; transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(25,94,64,0.15);
 }
 .btn-primary:active,.btn-outline:active {
-    background: rgba(211,84,0,0.15); border-color: #a04000;
-    color: #a04000; transform: translateY(1px) scale(0.97);
+    background: rgba(25,94,64,0.15); border-color: #154c35;
+    color: #154c35; transform: translateY(1px) scale(0.97);
     box-shadow: none; transition: all 0.05s;
 }
 .btn-disabled { opacity: .48; cursor: not-allowed; pointer-events: none; }
