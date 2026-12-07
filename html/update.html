@@ -30,16 +30,16 @@
     <main class="container">
         <header>
             <h1>📅 更新日志</h1>
-            <p class="subtitle">关注 Moment-时刻的版本更新信息</p>
+            <p class="subtitle">查看 Moment-时刻官网与应用的更新记录</p>
         </header>
 
         <section>
-            <h2>📖 版本记录</h2>
+            <h2>📖 更新记录</h2>
             <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
-                            <th scope="col">版本</th>
+                            <th scope="col">版本／项目</th>
                             <th scope="col">日期</th>
                             <th scope="col">内容</th>
                         </tr>
@@ -143,7 +143,7 @@
                     content.className = 'log-content';
 
                     version.textContent = String(
-                        entry['版本'] ?? '未知'
+                        entry['版本'] ?? entry['项目'] ?? '未知'
                     );
 
                     date.textContent = String(
