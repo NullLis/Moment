@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Moment-时刻更新日志及版本记录。">
+    <title>更新日志 | Moment-时刻</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div id="navbar-container"></div>
+
+    <main class="container">
+        <header>
+            <h1>📅 更新日志</h1>
+            <p class="subtitle">关注 Moment-时刻的版本更新信息</p>
+        </header>
+
+        <section>
+            <h2>📖 版本记录</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">版本</th>
+                            <th scope="col">日期</th>
+                            <th scope="col">内容</th>
+                        </tr>
+                    </thead>
+                    <tbody id="changelogBody" aria-live="polite">
+                        <tr>
+                            <td colspan="3" class="log-status">
+                                正在加载更新日志…
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/components.js"></script>
+    <script>
+        // 从仓库根目录自动加载 update.json
+        (async function loadUpdateLog() {
+            const tbody = document.getElementById('changelogBody');
+
+            function showStatus(message) {
+                const row = document.createElement('tr');
+                const cell = document.createElement('td');
+
+                cell.colSpan = 3;
+                cell.className = 'log-status';
+                cell.textContent = message;
+
+                row.appendChild(cell);
+                tbody.replaceChildren(row);
+            }
+
+            try {
+                if (window.location.protocol === 'file:') {
+                    throw new Error(
+                        '请通过 GitHub Pages 或本地 HTTP 服务器访问，不能直接双击 HTML 文件。'
+                    );
+                }
+
+                const jsonUrl = new URL(
+                    '../update.json',
+                    window.location.href
+                );
+
+                // 防止浏览器使用旧缓存
+                jsonUrl.searchParams.set(
+                    '_',
+                    Date.now().toString()
+                );
+
+                const response = await fetch(jsonUrl, {
+                    cache: 'no-store'
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        '读取 update.json 失败（HTTP ' +
+                        response.status + '）'
+                    );
+                }
+
+                const changelog = await response.json();
+
+                if (!Array.isArray(changelog)) {
+                    throw new Error(
+                        'update.json 顶层必须是一个数组。'
+                    );
+                }
+
+                if (changelog.length === 0) {
+                    showStatus('暂无更新记录');
+                    return;
+                }
+
+                const fragment = document.createDocumentFragment();
+
+                for (const entry of changelog) {
+                    if (
+                        !entry ||
+                        typeof entry !== 'object' ||
+                        Array.isArray(entry)
+                    ) {
+                        continue;
+                    }
+
+                    const row = document.createElement('tr');
+                    const version = document.createElement('td');
+                    const date = document.createElement('td');
+                    const content = document.createElement('td');
+
+                    content.className = 'log-content';
+
+                    version.textContent = String(
+                        entry['版本'] ?? '未知'
+                    );
+
+                    date.textContent = String(
+                        entry['日期'] ?? '未知'
+                    );
+
+                    // 支持数组和字符串两种更新内容格式
+                    let lines = [];
+
+                    if (Array.isArray(entry['内容'])) {
+                        lines = entry['内容'].map(
+                            item => String(item)
+                        );
+                    } else if (entry['内容'] != null) {
+                        lines = String(entry['内容'])
+                            .split(/\r?\n/);
+                    }
+
+                    content.textContent = lines.length
+                        ? lines.join('\n')
+                        : '暂无说明';
+
+                    row.append(version, date, content);
+                    fragment.appendChild(row);
+                }
+
+                if (fragment.childNodes.length === 0) {
+                    showStatus('没有有效的版本记录');
+                } else {
+                    tbody.replaceChildren(fragment);
+                }
+
+            } catch (error) {
+                console.error(
+                    'Moment 更新日志加载失败：',
+                    error
+                );
+
+                showStatus(
+                    '更新日志加载失败：' + error.message
+                );
+            }
+        })();
+    </script>
+</body>
+</html>
