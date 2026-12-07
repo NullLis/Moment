@@ -1,8 +1,6 @@
 /* Moment：沿用 DreamBack 原版的布局、配色和卡片样式 */
 :root {
     --nav-height: 64px;
-    --accent: #e67e22;
-    --accent-dark: #d35400;
     --text: #1e272e;
     --text-muted: #3d4f5f;
     --card-bg: rgba(255, 255, 255, 0.85);
@@ -12,11 +10,40 @@
     --radius: 20px;
     --transition: 0.2s ease;
 }
+:root,
+:root[data-theme="amber"] {
+    --theme-bg-1: #fdf3e4; --theme-bg-2: #fce8d0; --theme-bg-3: #fad4a5; --theme-bg-4: #f7c994;
+    --accent: #a44911; --accent-dark: #833800; --accent-strong: #6d2d00; --accent-rgb: 131,56,0;
+}
+:root[data-theme="mint"] {
+    --theme-bg-1: #eff9f3; --theme-bg-2: #e0f3e8; --theme-bg-3: #c7e8d5; --theme-bg-4: #abd9c1;
+    --accent: #297651; --accent-dark: #195e40; --accent-strong: #154c35; --accent-rgb: 25,94,64;
+}
+:root[data-theme="blue"] {
+    --theme-bg-1: #f0f7ff; --theme-bg-2: #e0efff; --theme-bg-3: #c5def8; --theme-bg-4: #abcdf1;
+    --accent: #326eb0; --accent-dark: #23578f; --accent-strong: #1a4576; --accent-rgb: 35,87,143;
+}
+:root[data-theme="lilac"] {
+    --theme-bg-1: #f8f3ff; --theme-bg-2: #eee5fc; --theme-bg-3: #dcccfa; --theme-bg-4: #cdb6f1;
+    --accent: #7755a9; --accent-dark: #583b87; --accent-strong: #462f73; --accent-rgb: 88,59,135;
+}
+:root[data-theme="rose"] {
+    --theme-bg-1: #fff3f6; --theme-bg-2: #fce4eb; --theme-bg-3: #f7cdda; --theme-bg-4: #f1afc4;
+    --accent: #a84764; --accent-dark: #8a3450; --accent-strong: #702840; --accent-rgb: 138,52,80;
+}
+:root[data-theme="teal"] {
+    --theme-bg-1: #eefafa; --theme-bg-2: #dbf2f3; --theme-bg-3: #b9e4e7; --theme-bg-4: #9bd6dc;
+    --accent: #267980; --accent-dark: #1a6069; --accent-strong: #154e55; --accent-rgb: 26,96,105;
+}
+:root[data-theme="olive"] {
+    --theme-bg-1: #f8faee; --theme-bg-2: #edf2d8; --theme-bg-3: #dce6b7; --theme-bg-4: #cbd98f;
+    --accent: #61751e; --accent-dark: #4e5d17; --accent-strong: #3b4710; --accent-rgb: 78,93,23;
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { min-height: 100%; }
 body {
     font-family: 'Inter','Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
-    background: linear-gradient(160deg,#fdf3e4 0%,#fce8d0 30%,#fad4a5 70%,#f7c994 100%);
+    background: linear-gradient(160deg,var(--theme-bg-1) 0%,var(--theme-bg-2) 30%,var(--theme-bg-3) 70%,var(--theme-bg-4) 100%);
     background-attachment: fixed;
     color: var(--text);
     line-height: 1.7;
@@ -89,11 +116,11 @@ header .badge {
     display: inline-block; background: linear-gradient(135deg,var(--accent-dark),var(--accent));
     color: #fff; padding: 0.3rem 1.2rem; border-radius: 30px;
     font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;
-    box-shadow: 0 4px 10px rgba(211,84,0,0.25);
+    box-shadow: 0 4px 10px rgba(var(--accent-rgb),0.25);
 }
 header h1 {
     font-size: 2.6rem; font-weight: 800;
-    background: linear-gradient(135deg,#b85c1a,var(--accent-dark));
+    background: linear-gradient(135deg,var(--accent),var(--accent-dark));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     background-clip: text; letter-spacing: -0.8px; margin-bottom: 0.5rem;
 }
@@ -122,7 +149,7 @@ h2 {
     word-break: break-word; display: block; margin-bottom: 0.3rem;
     transition: color 0.2s;
 }
-.card a:not(.btn):hover { color: #a04000; text-decoration: underline; }
+.card a:not(.btn):hover { color: var(--accent-strong); text-decoration: underline; }
 .card p { color: var(--text-muted); font-size: 0.95rem; }
 .feature-card,.download-card { text-align: center; padding: 2rem 1.5rem; }
 .feature-card h3,.download-card h3 {
@@ -141,13 +168,13 @@ h2 {
     background: transparent; box-shadow: none;
 }
 .btn-primary:hover,.btn-outline:hover {
-    background: rgba(211,84,0,0.08); border-color: #b85c1a;
-    color: #b85c1a; transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(211,84,0,0.15);
+    background: rgba(var(--accent-rgb),0.08); border-color: var(--accent);
+    color: var(--accent); transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(var(--accent-rgb),0.15);
 }
 .btn-primary:active,.btn-outline:active {
-    background: rgba(211,84,0,0.15); border-color: #a04000;
-    color: #a04000; transform: translateY(1px) scale(0.97);
+    background: rgba(var(--accent-rgb),0.15); border-color: var(--accent-strong);
+    color: var(--accent-strong); transform: translateY(1px) scale(0.97);
     box-shadow: none; transition: all 0.05s;
 }
 .btn-disabled { opacity: .48; cursor: not-allowed; pointer-events: none; }
