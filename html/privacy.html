@@ -7,16 +7,31 @@
     <link rel="stylesheet" href="../css/style.css?v=mint-fixed-1">
     <meta name="description" content="Moment-时刻隐私政策及产品数据处理清单，适用于 Android 应用和项目官网。">
     <style>
-        .privacy-content { max-width: 880px; margin: 0 auto 2rem; line-height: 1.8; }
-        .privacy-content h2, .privacy-content h3 { margin: 1.35em 0 .45em; scroll-margin-top: 6rem; }
-        .privacy-content h2:first-child, .privacy-content h3:first-child, .privacy-content p:first-child { margin-top: 0; }
-        .privacy-content p { margin: .55em 0 .9em; }
-        .privacy-content ul, .privacy-content ol { padding-inline-start: 1.5em; margin: .4em 0 1em; }
-        .privacy-content li { margin-block: .35em; }
-        .privacy-content a { text-decoration: underline; text-underline-offset: .16em; overflow-wrap: anywhere; }
-        .privacy-content strong { display: inline; font-size: inherit; margin: 0; }
-        .privacy-content.card:hover { transform: none; }
-        .privacy-content .policy-note { border-inline-start: 3px solid currentColor; padding-inline-start: .75em; }
+        .privacy-content { max-width: 800px; margin: 0 auto; line-height: 1.8; }
+        .privacy-content h3, .privacy-content h4 {
+            margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--accent-dark);
+            font-size: 1.23rem; font-weight: 700; scroll-margin-top: calc(var(--nav-height) + 1rem);
+        }
+        .privacy-content p { margin-bottom: 1rem; }
+        .privacy-content ul { padding-left: 1.5rem; margin: 0.55rem 0 1rem; }
+        .privacy-content li { margin-bottom: 0.55rem; }
+        .privacy-content a { color: var(--accent-dark); overflow-wrap: anywhere; text-underline-offset: 3px; }
+        .privacy-updated { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 1.65rem; }
+        .privacy-intro { margin-bottom: 1.6rem; }
+        .privacy-directory { margin: 1.6rem 0 2.2rem; }
+        .privacy-directory h3 { margin-top: 0; }
+        .privacy-directory p { margin: 0 0 0.45rem; line-height: 1.75; }
+        .privacy-directory a { color: inherit; text-decoration: none; }
+        .privacy-directory a:hover, .privacy-directory a:focus-visible { text-decoration: underline; }
+        .privacy-chapter { margin-bottom: 1.8rem; }
+        .privacy-chapter h3 { margin-top: 0; }
+        .privacy-content .privacy-note {
+            margin: 1rem 0; padding: 0.8rem 1rem; background: rgba(255,255,255,0.30);
+            border-left: 3px solid var(--accent-dark); border-radius: 6px;
+        }
+        @media (max-width: 640px) {
+            .privacy-content h3, .privacy-content h4 { font-size: 1.14rem; }
+        }
     </style>
 </head>
 <body>
@@ -43,35 +58,36 @@
             <h1>🔒 隐私政策</h1>
             <p class="subtitle">Moment-时刻</p>
         </header>
-        <article class="card privacy-content" aria-label="隐私政策正文">
-            <p><strong>最后更新日期：</strong><time datetime="2026-12-23">2026年12月23日</time><br>
-                <strong>生效日期：</strong><time datetime="2026-12-23">2026年12月23日</time></p>
-
-            <h2 id="introduction">引言与适用范围</h2>
+        <section aria-label="隐私政策正文">
+            <div class="privacy-content">
+                <p class="privacy-updated"><strong>最后更新日期：<time datetime="2026-12-23">2026年12月23日</time></strong><br>
+                <strong>生效日期：<time datetime="2026-12-23">2026年12月23日</time></strong></p>
+                <div class="privacy-intro">
+                    <h3 id="introduction">引言与适用范围</h3>
 
             <p>深圳市梦新技术工作室（个人独资）（以下简称“我们”）尊重并重视您的个人信息与隐私权益。</p>
 
             <p>本隐私政策适用于由我们开发、运营并适用本政策的网站、应用软件、游戏及相关服务（以下统称“本服务”）。我们依据《中华人民共和国个人信息保护法》《中华人民共和国网络安全法》《中华人民共和国数据安全法》及其他适用法律法规制定本政策。</p>
 
             <p>不同产品所提供的功能及涉及的个人信息处理活动可能存在差异。各产品具体处理的信息、系统权限及第三方服务，将通过对应的个人信息处理清单予以说明。未提供的功能不涉及相应的信息处理。</p>
+                </div>
+                <div class="privacy-directory">
+                    <h3 id="contents">目录</h3>
 
-            <h2 id="contents">目录</h2>
-
-            <ol aria-labelledby="contents">
-                <li><a href="#collection">我们可能收集的个人信息</a></li>
-                <li><a href="#use">我们如何使用您的个人信息</a></li>
-                <li><a href="#storage">我们如何存储和保护您的个人信息</a></li>
-                <li><a href="#sharing">我们如何对外提供您的个人信息</a></li>
-                <li><a href="#cookies">我们如何使用Cookies及相关技术</a></li>
-                <li><a href="#minors">我们如何保护未成年人的权益</a></li>
-                <li><a href="#rights">您对个人信息享有的权利</a></li>
-                <li><a href="#changes">本政策如何变更</a></li>
-                <li><a href="#contact">如何联系我们</a></li>
-            </ol>
+            <p><a href="#collection">1. 我们可能收集的个人信息</a></p>
+                <p><a href="#use">2. 我们如何使用您的个人信息</a></p>
+                <p><a href="#storage">3. 我们如何存储和保护您的个人信息</a></p>
+                <p><a href="#sharing">4. 我们如何对外提供您的个人信息</a></p>
+                <p><a href="#cookies">5. 我们如何使用Cookies及相关技术</a></p>
+                <p><a href="#minors">6. 我们如何保护未成年人的权益</a></p>
+                <p><a href="#rights">7. 您对个人信息享有的权利</a></p>
+                <p><a href="#changes">8. 本政策如何变更</a></p>
+                <p><a href="#contact">9. 如何联系我们</a></p>
 
             <p><a href="#product-data">附：Moment-时刻产品数据处理清单</a></p>
-
-            <h2 id="collection">1. 我们可能收集的个人信息</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="collection">1. 我们可能收集的个人信息</h3>
 
             <p>根据您所使用的具体产品及功能，本服务涉及的信息处理活动包括以下类别：</p>
 
@@ -86,16 +102,18 @@
             <p>上述类别仅用于说明本政策覆盖的业务类型，不代表所有产品均处理这些信息。各产品的实际处理项目、目的、方式、触发场景及相关系统权限以对应清单中的具体说明为准。</p>
 
             <p>我们不会因您同意本政策而获得超出已告知范围处理个人信息的授权。对于依赖同意开展的信息处理，我们将在取得相应同意后进行。如涉及敏感个人信息，我们将说明处理的必要性及对您权益的影响，并依法取得单独同意。</p>
-
-            <h2 id="use">2. 我们如何使用您的个人信息</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="use">2. 我们如何使用您的个人信息</h3>
 
             <p>我们仅在合法、明确且必要的范围内处理个人信息，用于实现相应产品功能、保存及管理用户数据、提供网络服务、保障服务安全与稳定、处理反馈及履行法定义务。</p>
 
             <p>如产品提供个性化推荐、广告、统计分析等功能，我们将就其实际信息处理规则作出具体说明，并依法提供相应的选择或拒绝方式。</p>
 
             <p>您拒绝提供非必要的个人信息或授予非必要的系统权限，不影响对应产品基本功能的正常使用。</p>
-
-            <h2 id="storage">3. 我们如何存储和保护您的个人信息</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="storage">3. 我们如何存储和保护您的个人信息</h3>
 
             <p>仅在设备本地处理的数据，与通过网络传输并保存的数据属于不同的处理情形。我们将在对应产品的个人信息处理清单中说明数据的存储位置、保存期限或其确定方式，以及删除、匿名化等到期处理方式。</p>
 
@@ -104,8 +122,9 @@
             <p>设备操作系统及设备厂商的备份、同步和迁移机制，可能影响本地数据的保存与恢复；相关情况以具体产品配置和对应系统服务的实际规则为准。</p>
 
             <p>我们将采取与信息处理风险相适应的保护措施，防止个人信息遭受未经授权的访问、泄露、篡改或丢失。发生个人信息安全事件时，我们将依法采取补救措施并履行通知、报告义务。</p>
-
-            <h2 id="sharing">4. 我们如何对外提供您的个人信息</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="sharing">4. 我们如何对外提供您的个人信息</h3>
 
             <p>我们不会出售您的个人信息。对于委托第三方处理个人信息的情形，我们将依法约定其处理范围、安全责任及相关义务，并对处理活动进行监督。</p>
 
@@ -114,54 +133,60 @@
             <p>如产品接入第三方 SDK 或相关服务，我们将在对应清单中列明实际使用的服务名称、提供方、处理范围和目的等信息，并提供相应的隐私政策链接。</p>
 
             <p>在涉及个人信息转移、公开披露或向境外提供的情形下，我们将依法履行相应的告知、授权及其他法定义务。除依法允许的情形外，我们不会擅自公开披露您的个人信息。</p>
-
-            <h2 id="cookies">5. 我们如何使用Cookies及相关技术</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="cookies">5. 我们如何使用Cookies及相关技术</h3>
 
             <p>网站、应用软件及游戏可能使用 Cookie、缓存、本地存储等技术，以实现必要的服务功能、保存用户设置及维护运行安全。</p>
 
             <p>具体使用的技术、目的和信息处理情况，将根据不同产品的实际实现进行说明。您可以通过浏览器设置管理或清除 Cookie，也可以通过操作系统或产品提供的功能管理本地数据。</p>
 
             <p>清除 Cookie、本地存档或应用数据可能导致部分设置、记录或游戏进度丢失，请根据实际需要谨慎操作。</p>
-
-            <h2 id="minors">6. 我们如何保护未成年人的权益</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="minors">6. 我们如何保护未成年人的权益</h3>
 
             <p>我们重视未成年人的个人信息保护。未成年人应在监护人的指导下使用本服务。</p>
 
             <p>如涉及不满十四周岁未成年人的个人信息处理，我们将依法制定专门的个人信息处理规则，并取得其父母或其他监护人的同意。</p>
 
             <p>监护人如发现未成年人的个人信息存在不当处理，或希望行使相关个人信息权利，可以通过本政策所列联系方式与我们联系。</p>
-
-            <h2 id="rights">7. 您对个人信息享有的权利</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="rights">7. 您对个人信息享有的权利</h3>
 
             <p>您有权依法查阅、复制、更正、补充或删除您的个人信息，撤回已作出的同意，申请限制处理、解释个人信息处理规则，并在符合法定条件时申请个人信息转移。</p>
 
             <p>您可以通过产品提供的相应功能、设备系统设置或本政策所列联系方式行使上述权利。对于提供账号服务的产品，我们将依法提供账号注销途径。</p>
 
             <p>撤回同意不影响撤回前合法开展的个人信息处理活动。对于需要人工处理的个人信息权利请求，我们将在15个工作日内处理、反馈；依法无法满足请求的，将说明原因。</p>
-
-            <h2 id="changes">8. 本政策如何变更</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="changes">8. 本政策如何变更</h3>
 
             <p>我们可能根据法律法规变化、产品功能调整及个人信息处理情况更新本政策，并公布相应的更新日期及生效日期。</p>
 
             <p>对于影响您个人信息权益的重要变更，我们将通过适当且醒目的方式向您告知。对于基于同意开展的信息处理，若目的、方式或信息种类发生变更，我们将依法重新取得您的同意。</p>
-
-            <h2 id="contact">9. 如何联系我们</h2>
+                </div>
+                <div class="privacy-chapter">
+                    <h3 id="contact">9. 如何联系我们</h3>
 
             <p>如果您对本隐私政策、个人信息处理活动或个人信息权益保护存在疑问、意见、投诉或举报，可以通过以下方式联系我们：</p>
 
             <p><strong>运营主体：</strong>深圳市梦新技术工作室（个人独资）</p>
 
             <p><strong>联系邮箱：</strong><a href="mailto:316697487@qq.com">316697487@qq.com</a></p>
-
-            <h2 id="product-data">附：Moment-时刻产品数据处理清单</h2>
-            <h3 id="app-data">Android 应用</h3>
+                </div>
+                <div class="privacy-chapter privacy-appendix">
+                    <h3 id="product-data">附：Moment-时刻产品数据处理清单</h3>
+            <h4 id="app-data">Android 应用</h4>
             <ul>
                 <li><strong>本机日程：</strong>日程名称、起止日期与时间、备注；在新增、编辑和查看日程时由应用在设备内处理，用于日程管理，保存规则见第 3 章。</li>
                 <li><strong>账号及应用云备份：</strong>不提供账号注册、登录、账号同步及应用自身云备份，不设账号注销入口。</li>
                 <li><strong>反馈：</strong>您主动通过电子邮件提交的邮箱地址、问题说明和必要附件，用于答复、处理投诉或处理权利请求。保存规则见第 3 章。</li>
             </ul>
 
-            <h3 id="app-sdk">第三方 SDK：穿山甲广告 SDK（普通版）</h3>
+            <h4 id="app-sdk">第三方 SDK：穿山甲广告 SDK（普通版）</h4>
             <ul>
                 <li><strong>服务提供方：</strong>北京巨量引擎网络技术有限公司及其关联方；服务联系邮箱：<a href="mailto:union_service@bytedance.com">union_service@bytedance.com</a>。</li>
                 <li><strong>场景、目的与方式：</strong>广告服务调用时，SDK 通过应用自动处理与广告展示、监测和归因、效果分析、反作弊及广告服务稳定性有关的信息。</li>
@@ -170,13 +195,15 @@
             </ul>
             <p class="policy-note"><strong>发布包核验提示：</strong>具体广告位、SDK 版本及启用字段、个性化配置、系统权限清单、检查更新等额外联网行为，以及 Android 系统备份和迁移规则，仍需以正式发布包逐项核实并补充。当前页面不将未核验事项列为已启用或不存在；正式送审前需完善此清单。</p>
 
-            <h3 id="web-data">项目官网</h3>
+            <h4 id="web-data">项目官网</h4>
             <ul>
                 <li><strong>静态页面托管与访问：</strong>官网使用 GitHub Pages。按平台说明，访问时由 GitHub 记录、保存访客 IP，用于安全保障。GitHub 的隐私声明说明，个人数据可能在美国及其业务所涉其他地区处理。详见<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages 数据收集说明</a>和<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>（含联系方式、处理地点、留存和权利说明）。</li>
                 <li><strong>GitHub Issues：</strong>官网提供指向公开反馈页面的外部链接。您主动前往并提交的内容由 GitHub 依其规则处理；请通过本页邮件渠道提出私密请求。</li>
                 <li><strong>网站日志、Cookie 及统计：</strong>托管平台及外部页面的行为按其规则处理。本站线上 Cookie、第三方统计及访问日志的具体留存配置尚未逐项核验。</li>
             </ul>
-        </article>
+                </div>
+            </div>
+        </section>
     </main>
     <footer class="footer">
         <div class="footer-links">
